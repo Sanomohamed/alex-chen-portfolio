@@ -1,0 +1,302 @@
+/* 
+ * Portfolio Website Styles
+ * Author: Alex Chen - Software Developer
+ * Description: Complete stylesheet for a modern, responsive portfolio website
+ * Features: Animations, responsive design, hover effects, gradient backgrounds
+ */
+
+/* Import Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+/* ==========================================================================
+   GLOBAL STYLES & RESET
+   ========================================================================== */
+
+/* Apply Inter font family to all elements */
+* {
+    font-family: 'Inter', sans-serif;
+}
+
+/* ==========================================================================
+   UTILITY CLASSES
+   ========================================================================== */
+
+/* Gradient background for hero section */
+.gradient-bg {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+/* ==========================================================================
+   ANIMATION CLASSES
+   ========================================================================== */
+
+/* Card hover effect - lifts cards on hover with shadow */
+.card-hover {
+    transition: all 0.3s ease;
+}
+
+.card-hover:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+}
+
+/* Fade in animation from bottom */
+.fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeInUp 0.8s ease forwards;
+}
+
+/* Staggered fade-in delays for sequential animations */
+.fade-in-delay-1 { 
+    animation-delay: 0.2s; 
+}
+
+.fade-in-delay-2 { 
+    animation-delay: 0.4s; 
+}
+
+.fade-in-delay-3 { 
+    animation-delay: 0.6s; 
+}
+
+/* Keyframe for fade in up animation */
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ==========================================================================
+   TYPING ANIMATION
+   ========================================================================== */
+
+/* Typing cursor effect with blinking animation */
+.typing-animation {
+    border-right: 2px solid #667eea;
+    animation: blink 1s infinite;
+}
+
+/* Blinking cursor animation */
+@keyframes blink {
+    0%, 50% { 
+        border-color: #667eea; 
+    }
+    51%, 100% { 
+        border-color: transparent; 
+    }
+}
+
+/* ==========================================================================
+   SKILL BARS
+   ========================================================================== */
+
+/* Animated skill progress bars */
+.skill-bar {
+    width: 0%;
+    transition: width 2s ease-in-out;
+}
+
+/* ==========================================================================
+   FLOATING ANIMATION
+   ========================================================================== */
+
+/* Floating animation for hero section emoji */
+.floating {
+    animation: floating 3s ease-in-out infinite;
+}
+
+/* Subtle floating animation keyframes */
+@keyframes floating {
+    0%, 100% { 
+        transform: translateY(0px); 
+    }
+    50% { 
+        transform: translateY(-10px); 
+    }
+}
+
+/* ==========================================================================
+   PULSE ANIMATION
+   ========================================================================== */
+
+/* Slow pulse animation for call-to-action buttons */
+.pulse-slow {
+    animation: pulse 3s infinite;
+}
+
+/* ==========================================================================
+   RESPONSIVE NAVIGATION
+   ========================================================================== */
+
+/* Navigation bar styles - positioning handled by Tailwind classes */
+
+/* Navigation links hover effect - color transitions handled by Tailwind classes */
+
+/* ==========================================================================
+   SECTION STYLES
+   ========================================================================== */
+
+/* Section styles are handled by Tailwind classes in the HTML */
+
+/* ==========================================================================
+   FORM STYLES
+   ========================================================================== */
+
+/* Form styles are handled by Tailwind classes in the HTML */
+
+/* ==========================================================================
+   BUTTON STYLES
+   ========================================================================== */
+
+/* Button styles are handled by Tailwind classes in the HTML */
+
+/* ==========================================================================
+   PROJECT CARDS
+   ========================================================================== */
+
+/* Project card gradient backgrounds */
+.project-card-1 {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.project-card-2 {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+}
+
+.project-card-3 {
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+}
+
+/* ==========================================================================
+   FOOTER STYLES
+   ========================================================================== */
+
+/* Footer styling is handled by Tailwind classes in the HTML */
+
+/* ==========================================================================
+   MEDIA QUERIES
+   ========================================================================== */
+
+/* Tablet styles */
+@media (max-width: 768px) {
+    /* Responsive adjustments handled primarily by Tailwind classes */
+    
+    /* Reduce hero section font sizes for mobile */
+    #home h1 {
+        font-size: 3rem;
+    }
+    
+    /* Adjust navigation for mobile */
+    nav .mobile-menu {
+        display: block;
+    }
+}
+
+/* Mobile styles */
+@media (max-width: 480px) {
+    /* Further mobile optimizations */
+    
+/* ==========================================================================
+   FOOTER STYLES
+   ========================================================================== */
+
+/* Footer styling is handled by Tailwind classes in the HTML */
+    }
+
+
+/* ==========================================================================
+   ACCESSIBILITY IMPROVEMENTS
+   ========================================================================== */
+
+/* Reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+    .card-hover:hover {
+        box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    }
+}
+
+/* ==========================================================================
+   DARK MODE SUPPORT (Future Enhancement)
+   ========================================================================== */
+
+/* Dark mode styles can be added here when needed */
+@media (prefers-color-scheme: dark) {
+    /* Dark mode styles would go here */
+    /* Currently using light theme only */
+}
+
+/* ==========================================================================
+   PRINT STYLES
+   ========================================================================== */
+
+/* Print-specific styles */
+@media print {
+    /* Hide navigation and interactive elements when printing */
+    nav,
+    .floating,
+    .card-hover,
+    button {
+        display: none !important;
+    }
+    
+    /* Ensure good contrast for printed text */
+    body {
+        color: #000 !important;
+        background: #fff !important;
+    }
+    
+    /* Remove box shadows for cleaner print */
+    * {
+        box-shadow: none !important;
+    }
+}
+
+/* ==========================================================================
+   PERFORMANCE OPTIMIZATIONS
+   ========================================================================== */
+
+/* Enable hardware acceleration for animations */
+.floating,
+.card-hover,
+.fade-in {
+    will-change: transform;
+    transform: translateZ(0);
+}
+
+/* Optimize scroll performance */
+html {
+    scroll-behavior: smooth;
+}
+
+/* ==========================================================================
+   CUSTOM SCROLLBAR (Webkit browsers)
+   ========================================================================== */
+
+/* Custom scrollbar for webkit browsers */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #667eea;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #764ba2;
+}
